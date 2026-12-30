@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #6E1111;
+  --color-maroon-dark: #540C0C;
+  --color-maroon-light: #8C1D1D;
+  --color-gold: #D4AF37;
+  --color-gold-soft: #E5C76B;
+  --color-cream: #FAF9F6;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cream);
+  color: #1e293b;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-serif);
+}
+
+@keyframes kenburns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns 18s ease-in-out infinite alternate;
+}

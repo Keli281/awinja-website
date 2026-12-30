@@ -1,10 +1,27 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { SCHOOL_INFO } from '../data/schoolData';
 
 export default function Contact() {
-  const [tab, setTab] = useState('parent');
+  const location = useLocation();
+  const [tab, setTab] = useState(() =>
+    new URLSearchParams(location.search).get('tab') === 'partner' ? 'partner' : 'parent'
+  );
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get('tab') === 'partner') {
+      setTab('partner');
+    }
+    if (location.hash === '#inquiry-form') {
+      const el = document.getElementById('inquiry-form');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }, [location]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -93,7 +110,10 @@ export default function Contact() {
         </div>
 
         {/* Inquiry Form */}
-        <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-xs h-fit">
+        <div
+          id="inquiry-form"
+          className="bg-white rounded-2xl p-8 border border-slate-200 shadow-xs h-fit scroll-mt-24"
+        >
           <h2 className="font-display text-2xl font-bold text-maroon mb-4">Send an Inquiry</h2>
           <div className="flex gap-2 mb-6">
             <button

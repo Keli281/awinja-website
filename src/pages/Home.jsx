@@ -18,7 +18,7 @@ export default function Home() {
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 2000);
+    }, 3000);
     return () => clearInterval(timer);
   }, []);
 
@@ -27,21 +27,21 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-maroon-dark text-white">
         <div className="absolute inset-0">
-          {HERO_SLIDES.map((slide, index) => (
-            <img
-              key={slide.src}
-              src={slide.src}
-              alt={slide.alt}
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
-              className={`absolute inset-0 w-full h-full object-cover animate-kenburns transition-opacity duration-1000 ${
-                index === activeSlide ? 'opacity-75' : 'opacity-0'
-              }`}
-            />
-          ))}
-          <div className="absolute inset-0 bg-gradient-to-r from-maroon-dark/80 via-maroon/55 to-maroon/25" />
-        </div>
+            {HERO_SLIDES.map((slide, index) => (
+                <img
+                key={slide.src}
+                src={slide.src}
+                alt={slide.alt}
+                onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                }}
+                className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
+                    index === activeSlide ? 'opacity-85' : 'opacity-0'
+                }`}
+                />
+            ))}
+            <div className="absolute inset-0 bg-gradient-to-r from-maroon-dark/75 via-maroon/45 to-maroon/15" />
+            </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
           <div className="max-w-2xl">

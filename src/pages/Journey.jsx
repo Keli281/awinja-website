@@ -62,12 +62,12 @@ export default function Journey() {
             </p>
           </div>
           <div className="flex lg:justify-end">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gold text-maroon font-semibold text-sm hover:bg-gold-soft transition-colors"
+           <Link
+            to="/contact?tab=partner#inquiry-form"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gold text-maroon font-semibold text-sm hover:bg-gold-soft transition-colors"
             >
-              Discuss a Partnership
-              <ArrowRight className="w-4 h-4" />
+            Discuss a Partnership
+            <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

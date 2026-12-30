@@ -12,13 +12,13 @@ export const SCHOOL_INFO = {
     'Sunday: Closed',
   ],
   founder: {
-    name: 'Prof. Rubai Mandela Ochieng',
+    name: 'Prof. Rubai Mandela',
     role: 'Founder & Director',
     bio: 'Professor at Kenyatta University, Researcher, and Organizational Consultant. Founded Awinja Education Centre on January 1, 2025 in honour of her mother, with a vision to deliver accessible, values-driven CBC education in Matungulu West.',
   },
   manager: {
     name: 'School Administration',
-    role: 'School Manager / Administrator',
+    role: 'School Administrator',
     bio: 'Oversees day-to-day school operations, learner admissions, parent engagement, fee administration, and academic support across all classes.',
   },
 };

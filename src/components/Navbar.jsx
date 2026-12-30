@@ -25,6 +25,21 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs">
+        <div className="bg-maroon text-white text-xs hidden sm:block">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+                <div className="flex items-center gap-5">
+                <a href="tel:+254722951183" className="hover:text-gold transition-colors">
+                    0722 951 183 / 0723 359 082
+                </a>
+                <a href="mailto:awinjaeducationcentre@gmail.com" className="hover:text-gold transition-colors">
+                    awinjaeducationcentre@gmail.com
+                </a>
+                </div>
+                <span className="text-gold-soft font-medium">
+                Koma, Matungulu West
+                </span>
+            </div>
+            </div> 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-3 shrink-0">
           {!logoFailed ? (
@@ -59,7 +74,7 @@ export default function Navbar() {
 
         <div className="hidden lg:flex items-center">
           <Link
-            to="/admissions"
+            to="/apply"
             className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-maroon text-white text-sm font-semibold hover:bg-maroon-dark transition-colors border border-maroon shadow-xs"
           >
             Apply for 2027

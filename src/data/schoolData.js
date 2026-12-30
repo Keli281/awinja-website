@@ -91,5 +91,5 @@ export const GALLERY_ITEMS = [
   { src: '/images/students-writing.jpg', title: 'Focused Classroom Practice', caption: 'Small groups allowing individualized teacher guidance.' },
   { src: '/images/class-lineup.jpg', title: 'Confidence & Discipline', caption: 'Our learners wearing the maroon and gold uniform.' },
   { src: '/images/graduation.jpg', title: 'Celebrating Milestones', caption: 'Recognizing learner achievements together with families.' },
-  { src: '/images/founder-prof.jpg', title: 'Visionary Leadership', caption: 'Prof. Rubai Mandela Ochieng, Founder & Director.' },
+  { src: '/images/founder-prof.jpg', title: 'Visionary Leadership', caption: 'Prof. Rubai Mandela, Founder & Director.' },
 ];

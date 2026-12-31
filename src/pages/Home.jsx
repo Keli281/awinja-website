@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Calendar, HeartHandshake, ShieldCheck, Users } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  HeartHandshake,
+  Newspaper,
+  ShieldCheck,
+  Users,
+} from 'lucide-react';
 import ImageSlot from '../components/ImageSlot';
-import { ACADEMIC_PROGRAMS, SCHOOL_INFO } from '../data/schoolData';
+import { ACADEMIC_PROGRAMS, HERO_SLIDES, NEWS_ITEMS, SCHOOL_INFO } from '../data/schoolData';
 
-const HERO_SLIDES = [
-  { src: '/images/hero-classroom.jpg', alt: 'Learners with the Principal in class' },
-  { src: '/images/community-group.jpg', alt: 'Awinja Education Centre community' },
-  { src: '/images/students-writing.jpg', alt: 'Focused classroom learning' },
-  { src: '/images/class-lineup.jpg', alt: 'Learners in maroon and gold uniform' },
-  { src: '/images/graduation.jpg', alt: 'Celebrating learner milestones' },
-];
 
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -18,59 +21,96 @@ export default function Home() {
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 3000);
+    }, 5000);
     return () => clearInterval(timer);
   }, []);
 
+  const current = HERO_SLIDES[activeSlide];
+  const prevSlide = () => setActiveSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  const nextSlide = () => setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+
   return (
     <div>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-maroon-dark text-white">
-        <div className="absolute inset-0">
-            {HERO_SLIDES.map((slide, index) => (
-                <img
-                key={slide.src}
-                src={slide.src}
-                alt={slide.alt}
-                onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                }}
-                className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
-                    index === activeSlide ? 'opacity-85' : 'opacity-0'
-                }`}
-                />
-            ))}
-            <div className="absolute inset-0 bg-gradient-to-r from-maroon-dark/75 via-maroon/45 to-maroon/15" />
-            </div>
+      {/* Hero Section — Crisp, Centered, Clear Photos */}
+      <section className="relative h-[540px] sm:h-[600px] overflow-hidden bg-slate-900 text-white">
+        {HERO_SLIDES.map((slide, index) => (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.title}
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
+            className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-1000 ${
+              index === activeSlide ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        ))}
+        {/* Subtle neutral scrim (no heavy maroon tinge) */}
+        <div className="absolute inset-0 bg-black/45" />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
-          <div className="max-w-2xl">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-gold/20 border border-gold/50 text-gold-soft text-xs font-semibold uppercase tracking-widest mb-6">
-              2027 Admissions Now Open
-            </span>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
-              Nurturing Confident, Future-Ready Learners
-            </h1>
-            <p className="mt-6 text-base sm:text-lg text-white/85 leading-relaxed">
-              {SCHOOL_INFO.name} provides values-driven Kenyan Competency-Based Curriculum (CBC)
-              education from Day Care through Grade 5 in Koma, Matungulu West.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-4">
-              <Link
-                to="/admissions"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gold text-maroon font-semibold text-sm hover:bg-gold-soft transition-colors shadow-sm"
-              >
-                Enroll a Learner
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/journey"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/40 bg-white/10 text-white font-semibold text-sm hover:bg-white/20 transition-colors"
-              >
-                Partner With Us
-              </Link>
-            </div>
+        {/* Centered Slide Content */}
+        <div className="relative h-full max-w-4xl mx-auto px-6 flex flex-col items-center justify-center text-center">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-gold/90 text-maroon text-xs font-bold uppercase tracking-widest mb-5 shadow-sm">
+            {current.badge}
+          </span>
+          <h1
+            key={current.title}
+            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white drop-shadow-md"
+          >
+            {current.title}
+          </h1>
+          <p className="mt-5 text-base sm:text-lg text-white/95 max-w-2xl leading-relaxed bg-black/25 backdrop-blur-[2px] px-5 py-2.5 rounded-xl">
+            {current.subtitle}
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link
+              to="/apply"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gold text-maroon font-semibold text-sm hover:bg-gold-soft transition-colors shadow-sm"
+            >
+              Enroll a Learner
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/contact?tab=partner#inquiry-form"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/70 bg-black/30 text-white font-semibold text-sm hover:bg-white/20 transition-colors"
+            >
+              Partner With Us
+            </Link>
           </div>
+        </div>
+
+        {/* Left/Right Controls */}
+        <button
+          type="button"
+          onClick={prevSlide}
+          aria-label="Previous slide"
+          className="hidden sm:flex absolute left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/35 hover:bg-black/60 text-white items-center justify-center transition-colors"
+        >
+          <ChevronLeft className="w-6 h-6" />
+        </button>
+        <button
+          type="button"
+          onClick={nextSlide}
+          aria-label="Next slide"
+          className="hidden sm:flex absolute right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/35 hover:bg-black/60 text-white items-center justify-center transition-colors"
+        >
+          <ChevronRight className="w-6 h-6" />
+        </button>
+
+        {/* Bottom Indicator Dots */}
+        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2">
+          {HERO_SLIDES.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setActiveSlide(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+              className={`h-2.5 rounded-full transition-all ${
+                idx === activeSlide ? 'w-8 bg-gold' : 'w-2.5 bg-white/60 hover:bg-white'
+              }`}
+            />
+          ))}
         </div>
       </section>
 
@@ -115,7 +155,7 @@ export default function Home() {
             disciplined, and forward-looking foundation for their children.
           </p>
           <p className="mt-4 text-slate-600 leading-relaxed">
-            Guided by our motto, <span className="font-semibold text-maroon">"{SCHOOL_INFO.motto}"</span>,
+            Guided by our motto, <span className="font-semibold text-maroon">&ldquo;{SCHOOL_INFO.motto}&rdquo;</span>,
             we pair close teacher mentorship with structured learner progress tracking so every child is
             known, supported, and challenged to thrive.
           </p>
@@ -181,8 +221,48 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Partner / Admissions Callout */}
+      {/* Latest News & Updates */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="flex items-center gap-2 text-gold text-xs font-semibold uppercase tracking-widest mb-2">
+          <Newspaper className="w-4 h-4" />
+          Latest News &amp; Updates
+        </div>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-maroon mb-10">
+          Happening at Awinja
+        </h2>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {NEWS_ITEMS.map((item) => (
+            <div
+              key={item.title}
+              className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col"
+            >
+              <div className="aspect-[16/10] w-full bg-cream">
+                <ImageSlot
+                  src={item.image}
+                  alt={item.title}
+                  label={item.title}
+                  rounded="rounded-none"
+                />
+              </div>
+              <div className="p-6 flex flex-col flex-1">
+                <span className="text-xs font-semibold text-gold uppercase tracking-wider">
+                  {item.date}
+                </span>
+                <h3 className="font-display text-xl font-bold text-maroon mt-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-slate-600 mt-2.5 leading-relaxed flex-1">
+                  {item.summary}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Partner / Admissions Callout */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <div className="bg-maroon rounded-3xl p-8 sm:p-12 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 border border-gold/40 shadow-md">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-gold text-xs font-semibold uppercase tracking-widest mb-3">
@@ -193,7 +273,7 @@ export default function Home() {
               Ready to Join or Support Our Growing School?
             </h2>
             <p className="text-white/85 mt-3 leading-relaxed">
-              View the transparent 2027 fee structure (including our new Grade 5 class) or reach out
+              Learn about our subsidized tuition model or reach out
               to discuss donor and investor partnerships for our campus growth.
             </p>
           </div>
@@ -202,13 +282,13 @@ export default function Home() {
               to="/admissions"
               className="px-6 py-3 rounded-full bg-gold text-maroon text-sm font-semibold hover:bg-gold-soft transition-colors"
             >
-              View 2027 Fees
+              Admissions 2027
             </Link>
             <Link
-              to="/contact"
+              to="/contact?tab=partner#inquiry-form"
               className="px-6 py-3 rounded-full border border-white/40 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
             >
-              Contact Office
+              Partner With Us
             </Link>
           </div>
         </div>

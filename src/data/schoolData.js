@@ -14,7 +14,7 @@ export const SCHOOL_INFO = {
   founder: {
     name: 'Prof. Rubai Mandela',
     role: 'Founder & Director',
-    bio: 'Professor at Kenyatta University, Researcher, and Organizational Consultant. Founded Awinja Education Centre on January 1, 2025 in honour of her mother, with a vision to deliver accessible, values-driven CBC education in Matungulu West.',
+    bio: 'Professor at Kenyatta University, Researcher, and Organizational Consultant. Founded Awinja Education Centre on January 1, 2025 in honour of her mother, with a vision to deliver accessible, values driven CBC education in Matungulu West.',
   },
   manager: {
     name: 'School Administration',
@@ -92,4 +92,55 @@ export const GALLERY_ITEMS = [
   { src: '/images/class-lineup.jpg', title: 'Confidence & Discipline', caption: 'Our learners wearing the maroon and gold uniform.' },
   { src: '/images/graduation.jpg', title: 'Celebrating Milestones', caption: 'Recognizing learner achievements together with families.' },
   { src: '/images/founder-prof.jpg', title: 'Visionary Leadership', caption: 'Prof. Rubai Mandela, Founder & Director.' },
+];
+
+export const HERO_SLIDES = [
+  {
+    src: '/images/hero-classroom.jpg',
+    badge: '2027 Admissions Now Open',
+    title: 'Nurturing Confident, Future-Ready Learners',
+    subtitle: 'Values-driven Kenyan CBC education from Day Care through Grade 5 in Koma, Matungulu West.',
+  },
+  {
+    src: '/images/community-group.jpg',
+    badge: 'A Growing School Family',
+    title: 'Partnering With Parents & Community',
+    subtitle: 'Building a warm, disciplined environment where every child is known, supported, and encouraged.',
+  },
+  {
+    src: '/images/class-lineup.jpg',
+    badge: 'Grade 5 Launching in 2027',
+    title: 'Honouring God Through Excellence',
+    subtitle: 'Growing steadily with new classrooms, learning resources, and leadership opportunities.',
+  },
+  {
+    src: '/images/graduation.jpg',
+    badge: 'Celebrating Every Milestone',
+    title: 'Proud Moments & Bright Futures',
+    subtitle: 'Marking learner progress, confidence, and joyful transitions from early years upward.',
+  },
+];
+
+export const NEWS_ITEMS = [
+  {
+    date: 'January 2027',
+    title: 'Grade 5 Officially Launches for Academic Year 2027',
+    summary:
+      'We are proud to welcome our pioneers into Grade 5 as Awinja Education Centre continues expanding its Upper Primary CBC pathway.',
+    image: '/images/class-lineup.jpg',
+  },
+  {
+    date: 'Term 1, 2027',
+    title: '2027 Intake Open Across Day Care to Grade 5',
+    summary:
+      'Parents and guardians can now apply online or visit our school office along Kantafu – Misuuni Road to secure placement.',
+    image: '/images/hero-classroom.jpg',
+  },
+  {
+    date: 'Ongoing',
+    title: 'Community & Donor Partnerships',
+    summary:
+      'Join us in expanding classrooms, equipping learning resources, and supporting deserving learners through our shared impact model.',
+    image: '/images/community-group.jpg',
+  },
 ];

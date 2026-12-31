@@ -51,8 +51,12 @@ export default function Apply() {
   return (
     <div>
       {/* Header */}
-      <section className="bg-maroon text-white py-16 border-b-4 border-gold">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-maroon text-white py-16 border-b-4 border-gold overflow-hidden">
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none"
+            style={{ backgroundImage: "url('/images/hero-classroom.jpg')" }}
+          />
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             to="/admissions"
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-gold hover:text-gold-soft mb-4"

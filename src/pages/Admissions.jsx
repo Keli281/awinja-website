@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import {
   CheckCircle2,
   ClipboardList,
+  Download,
   FileText,
   HeartHandshake,
   Mail,
@@ -21,8 +22,13 @@ export default function Admissions() {
 
   return (
     <div>
-      <section className="bg-maroon text-white py-16 border-b-4 border-gold">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Subtle Background Banner */}
+      <section className="relative bg-maroon text-white py-16 border-b-4 border-gold overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none"
+          style={{ backgroundImage: "url('/images/students-writing.jpg')" }}
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <span className="text-xs font-semibold uppercase tracking-widest text-gold">
             Admissions 2027
           </span>
@@ -31,7 +37,7 @@ export default function Admissions() {
           </h1>
           <p className="mt-4 text-white/85 max-w-2xl leading-relaxed">
             Vacancies are now open for Academic Year 2027 across Day Care, Playgroup, PP1, PP2, and
-            Grades 1 through 5 (Grade 5 newly incorporated for 2027).
+            Grades 1 through 5.
           </p>
         </div>
       </section>
@@ -65,7 +71,7 @@ export default function Admissions() {
             <span className="text-xs font-bold uppercase tracking-widest text-gold">Step 3</span>
             <h3 className="font-display text-xl font-bold text-maroon mt-1">Placement &amp; Orientation</h3>
             <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-              Receive class placement confirmation, uniform details, and Term 1 reporting dates.
+              Receive class placement confirmation, uniform details, and Term reporting dates.
             </p>
           </div>
         </div>
@@ -84,7 +90,7 @@ export default function Admissions() {
             <p className="text-slate-600 mt-4 leading-relaxed">
               At {SCHOOL_INFO.name}, we believe strong foundational CBC education should never be
               out of reach. To keep learning accessible for families in Matungulu West while
-              maintaining high teaching standards, our tuition operates on a dignified shared-cost
+              maintaining high teaching standards, our tuition operates on a dignified shared cost
               model.
             </p>
           </div>
@@ -144,6 +150,49 @@ export default function Admissions() {
               </a>
             </div>
           </div>
+
+          {/* Parent Downloads */}
+          <div className="mt-10 grid md:grid-cols-2 gap-6">
+            <div className="bg-cream rounded-2xl p-7 border border-slate-200 flex items-start justify-between gap-4">
+              <div>
+                <h3 className="font-display text-xl font-bold text-maroon">
+                  2027 Admission Form
+                </h3>
+                <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Download, print, and complete the official learner registration form before
+                  visiting the school office.
+                </p>
+              </div>
+              <a
+                href="/docs/admission-form-2027.pdf"
+                download
+                className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-maroon text-white text-xs font-semibold hover:bg-maroon-dark transition-colors"
+              >
+                <Download className="w-4 h-4 text-gold" />
+                PDF
+              </a>
+            </div>
+
+            <div className="bg-cream rounded-2xl p-7 border border-slate-200 flex items-start justify-between gap-4">
+              <div>
+                <h3 className="font-display text-xl font-bold text-maroon">
+                  School Uniform Guide
+                </h3>
+                <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  View the approved maroon and gold uniform checklist and requirements for each
+                  grade level.
+                </p>
+              </div>
+              <a
+                href="/docs/uniform-list-2027.pdf"
+                download
+                className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-maroon text-white text-xs font-semibold hover:bg-maroon-dark transition-colors"
+              >
+                <Download className="w-4 h-4 text-gold" />
+                PDF
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -186,10 +235,10 @@ export default function Admissions() {
               Apply for 2027
             </Link>
             <Link
-            to="/contact?tab=partner#inquiry-form"
-            className="px-6 py-3 rounded-full border border-white/40 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+              to="/contact?tab=partner#inquiry-form"
+              className="px-6 py-3 rounded-full border border-white/40 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
             >
-            Partner With Us
+              Partner With Us
             </Link>
           </div>
         </div>

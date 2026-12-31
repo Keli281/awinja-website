@@ -6,8 +6,12 @@ import { ACADEMIC_PROGRAMS } from '../data/schoolData';
 export default function Academics() {
   return (
     <div>
-      <section className="bg-maroon text-white py-16 border-b-4 border-gold">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-maroon text-white py-16 border-b-4 border-gold overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none"
+          style={{ backgroundImage: "url('/images/hero-classroom.jpg')" }}
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <span className="text-xs font-semibold uppercase tracking-widest text-gold">
             Academics
           </span>
@@ -15,7 +19,7 @@ export default function Academics() {
             Kenyan CBC Curriculum
           </h1>
           <p className="mt-4 text-white/85 max-w-2xl leading-relaxed">
-            A structured, learner-centered pathway from Day Care through Grade 5—combining strong
+            A structured, learner centered pathway from Day Care through Grade 5; combining strong
             foundational literacy and numeracy with character formation and continuous assessment.
           </p>
         </div>

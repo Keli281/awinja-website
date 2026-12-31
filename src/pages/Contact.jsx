@@ -30,8 +30,12 @@ export default function Contact() {
 
   return (
     <div>
-      <section className="bg-maroon text-white py-16 border-b-4 border-gold">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-maroon text-white py-16 border-b-4 border-gold overflow-hidden">
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none"
+            style={{ backgroundImage: "url('/images/hero-classroom.jpg')" }}
+          />
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <span className="text-xs font-semibold uppercase tracking-widest text-gold">
             Contact Us
           </span>

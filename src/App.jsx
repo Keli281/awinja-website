@@ -9,6 +9,7 @@ import Admissions from './pages/Admissions';
 import Journey from './pages/Journey';
 import Contact from './pages/Contact';
 import Apply from './pages/Apply';
+import Partner from './pages/Partner';
 
 export default function App() {
   return (
@@ -23,9 +24,10 @@ export default function App() {
             <Route path="/academics" element={<Academics />} />
             <Route path="/admissions" element={<Admissions />} />
             <Route path="/journey" element={<Journey />} />
+            <Route path="/partner" element={<Partner />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<Home />} />
             <Route path="/apply" element={<Apply />} />
+            <Route path="*" element={<Home />} />
           </Routes>
         </main>
         <Footer />

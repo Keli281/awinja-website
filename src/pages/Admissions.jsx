@@ -15,7 +15,7 @@ import { SCHOOL_INFO } from '../data/schoolData';
 
 export default function Admissions() {
   const feeRequestText = `Hello ${SCHOOL_INFO.name}, I would like to request the official 2027 Fee Structure and admission details.`;
-  const whatsappUrl = `https://wa.me/254722951183?text=${encodeURIComponent(feeRequestText)}`;
+  const whatsappUrl = `https://wa.me/254723359082?text=${encodeURIComponent(feeRequestText)}`;
   const mailtoUrl = `mailto:${SCHOOL_INFO.email}?subject=${encodeURIComponent(
     'Request for 2027 Fee Structure'
   )}&body=${encodeURIComponent(feeRequestText)}`;
@@ -101,7 +101,7 @@ export default function Admissions() {
               <h3 className="font-display text-xl font-bold text-maroon">Family Contribution</h3>
               <p className="text-sm text-slate-600 mt-2 leading-relaxed">
                 Parents and guardians actively invest in their children&apos;s education through
-                affordable, structured termly fees—building shared ownership and dignity.
+                affordable, structured termly fees, building shared ownership and dignity.
               </p>
             </div>
             <div className="bg-cream rounded-2xl p-7 border border-slate-200 border-t-4 border-t-gold">
@@ -117,7 +117,7 @@ export default function Admissions() {
               <h3 className="font-display text-xl font-bold text-maroon">Partner &amp; Sponsor Support</h3>
               <p className="text-sm text-slate-600 mt-2 leading-relaxed">
                 Donations, sponsorships, and institutional partnerships help bridge the remaining
-                gap—funding classroom expansion, learning materials, and scholarships.
+                gap; funding classroom expansion, learning materials, and scholarships.
               </p>
             </div>
           </div>
@@ -235,7 +235,7 @@ export default function Admissions() {
               Apply for 2027
             </Link>
             <Link
-              to="/contact?tab=partner#inquiry-form"
+              to="/partner#pledge-form"
               className="px-6 py-3 rounded-full border border-white/40 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
             >
               Partner With Us

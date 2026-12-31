@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { CheckCircle2, Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
 import { SCHOOL_INFO } from '../data/schoolData';
+
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xbgybzyq';
+const GOOGLE_MAPS_PIN_URL = 'https://maps.app.goo.gl/B6e6rGHBdumde3tG8';
 
 export default function Contact() {
   const location = useLocation();
@@ -9,6 +12,8 @@ export default function Contact() {
     new URLSearchParams(location.search).get('tab') === 'partner' ? 'partner' : 'parent'
   );
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -23,19 +28,43 @@ export default function Contact() {
     }
   }, [location]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setErrorMsg('');
+
+    const formData = new FormData(e.target);
+
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          Accept: 'application/json',
+        },
+      });
+
+      if (res.ok) {
+        setSubmitted(true);
+        e.target.reset();
+      } else {
+        setErrorMsg('Something went wrong sending your message. Please try again or call/WhatsApp us directly.');
+      }
+    } catch {
+      setErrorMsg('Network error. Please check your connection and try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <div>
       <section className="relative bg-maroon text-white py-16 border-b-4 border-gold overflow-hidden">
-          <div
-            className="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none"
-            style={{ backgroundImage: "url('/images/hero-classroom.jpg')" }}
-          />
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none"
+          style={{ backgroundImage: "url('/images/hero-classroom.jpg')" }}
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <span className="text-xs font-semibold uppercase tracking-widest text-gold">
             Contact Us
           </span>
@@ -100,16 +129,28 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-xs h-72 bg-slate-100">
-            <iframe
-              title="Awinja Education Centre Location Map"
-              src="https://www.google.com/maps?q=Koma,+Matungulu+West,+Machakos,+Kenya&output=embed"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+          <div className="space-y-3">
+            <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-xs h-72 bg-slate-100">
+              <iframe
+                title="Awinja Education Centre Location Map"
+                src="https://www.google.com/maps?q=Koma,+Matungulu+West,+Machakos,+Kenya&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+            <a
+              href={GOOGLE_MAPS_PIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-maroon hover:text-maroon-dark"
+            >
+              <MapPin className="w-4 h-4 text-gold" />
+              Open exact school pin in Google Maps
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
 
@@ -125,6 +166,7 @@ export default function Contact() {
               onClick={() => {
                 setTab('parent');
                 setSubmitted(false);
+                setErrorMsg('');
               }}
               className={`flex-1 py-2.5 px-3 rounded-lg text-xs font-semibold transition-colors ${
                 tab === 'parent'
@@ -139,6 +181,7 @@ export default function Contact() {
               onClick={() => {
                 setTab('partner');
                 setSubmitted(false);
+                setErrorMsg('');
               }}
               className={`flex-1 py-2.5 px-3 rounded-lg text-xs font-semibold transition-colors ${
                 tab === 'partner'
@@ -153,9 +196,10 @@ export default function Contact() {
           {submitted ? (
             <div className="bg-cream border border-gold/60 rounded-xl p-6 text-center">
               <CheckCircle2 className="w-10 h-10 text-maroon mx-auto mb-3" />
-              <h3 className="font-display text-xl font-bold text-maroon">Thank You!</h3>
+              <h3 className="font-display text-xl font-bold text-maroon">Message Received!</h3>
               <p className="text-sm text-slate-600 mt-2">
-                Your inquiry has been noted. For immediate assistance, please call us on{' '}
+                Thank you for reaching out. Your inquiry has been sent directly to our school
+                office. For urgent assistance, call{' '}
                 <a href="tel:+254722951183" className="font-semibold text-maroon">
                   0722 951 183
                 </a>{' '}
@@ -175,12 +219,18 @@ export default function Contact() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
+              <input
+                type="hidden"
+                name="inquiry_type"
+                value={tab === 'parent' ? 'Parent Admission Inquiry' : 'Investor / Donor Partnership'}
+              />
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Full Name
                 </label>
                 <input
                   type="text"
+                  name="name"
                   required
                   placeholder={tab === 'parent' ? 'Parent / Guardian Name' : 'Your Name / Organization'}
                   className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-maroon"
@@ -193,6 +243,7 @@ export default function Contact() {
                   </label>
                   <input
                     type="tel"
+                    name="phone"
                     required
                     placeholder="07XX XXX XXX"
                     className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-maroon"
@@ -204,6 +255,7 @@ export default function Contact() {
                   </label>
                   <input
                     type="email"
+                    name="email"
                     placeholder="you@example.com"
                     className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-maroon"
                   />
@@ -214,7 +266,10 @@ export default function Contact() {
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
                     Intended Grade for 2027
                   </label>
-                  <select className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-maroon bg-white">
+                  <select
+                    name="grade"
+                    className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-maroon bg-white"
+                  >
                     <option>Day Care</option>
                     <option>Playgroup</option>
                     <option>PP1</option>
@@ -232,6 +287,7 @@ export default function Contact() {
                   Message
                 </label>
                 <textarea
+                  name="message"
                   rows={4}
                   required
                   placeholder={
@@ -242,11 +298,21 @@ export default function Contact() {
                   className="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-maroon"
                 />
               </div>
+              {errorMsg && (
+                <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                  {errorMsg}
+                </p>
+              )}
               <button
                 type="submit"
-                className="w-full py-3 rounded-full bg-maroon text-white text-sm font-semibold hover:bg-maroon-dark transition-colors"
+                disabled={submitting}
+                className="w-full py-3 rounded-full bg-maroon text-white text-sm font-semibold hover:bg-maroon-dark transition-colors disabled:opacity-60"
               >
-                {tab === 'parent' ? 'Submit Admission Inquiry' : 'Submit Partnership Inquiry'}
+                {submitting
+                  ? 'Sending...'
+                  : tab === 'parent'
+                  ? 'Submit Admission Inquiry'
+                  : 'Submit Partnership Inquiry'}
               </button>
             </form>
           )}

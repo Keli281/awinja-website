@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, Mail, MessageCircle, ArrowLeft } from 'lucide-react';
 import { FEE_STRUCTURE_2027, SCHOOL_INFO } from '../data/schoolData';
 
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xbgybzyq';
+
 const INITIAL_FORM = {
   learnerName: '',
   dob: '',
@@ -18,16 +20,43 @@ const INITIAL_FORM = {
 export default function Apply() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setSubmitting(true);
+    setErrorMsg('');
+
+    const formData = new FormData(e.target);
+
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          Accept: 'application/json',
+        },
+      });
+
+      if (res.ok) {
+        setSubmitted(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        setErrorMsg(
+          'Could not submit your application right now. Please try again or reach us on WhatsApp / phone.'
+        );
+      }
+    } catch {
+      setErrorMsg('Network error. Please check your connection and try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const summaryText = [
@@ -52,11 +81,11 @@ export default function Apply() {
     <div>
       {/* Header */}
       <section className="relative bg-maroon text-white py-16 border-b-4 border-gold overflow-hidden">
-          <div
-            className="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none"
-            style={{ backgroundImage: "url('/images/hero-classroom.jpg')" }}
-          />
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-15 pointer-events-none"
+          style={{ backgroundImage: "url('/images/hero-classroom.jpg')" }}
+        />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             to="/admissions"
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-gold hover:text-gold-soft mb-4"
@@ -79,13 +108,13 @@ export default function Apply() {
           <div className="bg-white rounded-3xl p-8 sm:p-12 border border-gold/60 shadow-sm text-center">
             <CheckCircle2 className="w-14 h-14 text-maroon mx-auto mb-4" />
             <h2 className="font-display text-3xl font-bold text-maroon">
-              Application Ready to Send
+              Application Received!
             </h2>
             <p className="text-slate-600 mt-3 max-w-xl mx-auto leading-relaxed">
               Thank you, <span className="font-semibold text-maroon">{form.parentName}</span>. Your
               application for <span className="font-semibold text-maroon">{form.learnerName}</span>{' '}
-              ({form.grade}) has been prepared. Click either button below to send it straight to our
-              admissions office:
+              ({form.grade}) has been sent to our admissions office. You can also follow up directly
+              using either button below:
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
@@ -96,14 +125,14 @@ export default function Apply() {
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-maroon text-white text-sm font-semibold hover:bg-maroon-dark transition-colors"
               >
                 <MessageCircle className="w-4 h-4 text-gold" />
-                Send via WhatsApp
+                Follow Up on WhatsApp
               </a>
               <a
                 href={mailtoUrl}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-maroon text-maroon text-sm font-semibold hover:bg-maroon/5 transition-colors"
               >
                 <Mail className="w-4 h-4" />
-                Send via Email
+                Send a Copy via Email
               </a>
             </div>
 
@@ -113,6 +142,7 @@ export default function Apply() {
                 onClick={() => {
                   setForm(INITIAL_FORM);
                   setSubmitted(false);
+                  setErrorMsg('');
                 }}
                 className="font-semibold text-maroon hover:underline"
               >
@@ -129,6 +159,8 @@ export default function Apply() {
             onSubmit={handleSubmit}
             className="bg-white rounded-3xl p-7 sm:p-10 border border-slate-200 shadow-xs space-y-8"
           >
+            <input type="hidden" name="inquiry_type" value="2027 Admission Application" />
+
             {/* Learner Details */}
             <div>
               <h2 className="font-display text-2xl font-bold text-maroon pb-3 border-b border-slate-200">
@@ -276,12 +308,19 @@ export default function Apply() {
               </div>
             </div>
 
+            {errorMsg && (
+              <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+                {errorMsg}
+              </p>
+            )}
+
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-full bg-maroon text-white text-sm font-semibold hover:bg-maroon-dark transition-colors shadow-xs"
+                disabled={submitting}
+                className="w-full py-3.5 rounded-full bg-maroon text-white text-sm font-semibold hover:bg-maroon-dark transition-colors shadow-xs disabled:opacity-60"
               >
-                Review &amp; Submit 2027 Application
+                {submitting ? 'Submitting Application...' : 'Submit 2027 Application'}
               </button>
               <p className="text-xs text-slate-500 text-center mt-3">
                 Copies of the Birth Certificate, Parent ID, and passport photos will be requested at

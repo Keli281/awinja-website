@@ -59,53 +59,6 @@ export default function Journey() {
         </div>
       </section>
 
-      {/* Partner With Us */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="bg-maroon rounded-3xl p-8 sm:p-12 text-white border border-gold/40 shadow-md grid lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-8">
-            <div className="inline-flex items-center gap-2 text-gold text-xs font-semibold uppercase tracking-widest mb-3">
-              <HeartHandshake className="w-4 h-4" />
-              Support Our Growth
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold">
-              Partner With Awinja Education Centre
-            </h2>
-            <p className="text-white/85 mt-3 leading-relaxed">
-              We welcome investors, donors, and well-wishers to partner with us as we expand
-              classrooms, equip a library and learning resources, and support deserving learners with
-              scholarships.
-            </p>
-            <ul className="mt-5 grid sm:grid-cols-2 gap-2.5 text-sm text-white/90">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-gold shrink-0" />
-                Infrastructure &amp; Classroom Expansion
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-gold shrink-0" />
-                CBC Textbooks &amp; Learning Materials
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-gold shrink-0" />
-                Learner Scholarships &amp; Nutrition
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-gold shrink-0" />
-                Transparent Stewardship &amp; Updates
-              </li>
-            </ul>
-          </div>
-          <div className="lg:col-span-4 flex lg:justify-end">
-            <Link
-              to="/contact?tab=partner#inquiry-form"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gold text-maroon font-semibold text-sm hover:bg-gold-soft transition-colors"
-            >
-              Discuss a Partnership
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* Curated Gallery */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="mb-10">

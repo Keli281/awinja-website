@@ -72,7 +72,7 @@ export default function Home() {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              to="/contact?tab=partner#inquiry-form"
+              to="/partner#pledge-form"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/70 bg-black/30 text-white font-semibold text-sm hover:bg-white/20 transition-colors"
             >
               Partner With Us
@@ -285,7 +285,7 @@ export default function Home() {
               Admissions 2027
             </Link>
             <Link
-              to="/contact?tab=partner#inquiry-form"
+              to="/partner#pledge-form"
               className="px-6 py-3 rounded-full border border-white/40 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
             >
               Partner With Us
